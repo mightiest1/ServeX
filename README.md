@@ -187,3 +187,18 @@ ServeX/
 ## License
 
 MIT — see `LICENSE`.
+
+
+## Screenshots
+
+### Customer Menu
+![Customer Menu](screenshots/customer-menu.png)
+
+### Restaurant Dashboard
+![Restaurant Dashboard](screenshots/restaurant-dashboard.png)
+
+### Kitchen Display
+![Kitchen Display](screenshots/kitchen-display.png)
+
+### QR Studio
+![QR Studio](screenshots/qr-studio.png)
