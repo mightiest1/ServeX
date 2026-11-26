@@ -1,0 +1,14 @@
+services:
+  servex:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      SERVEX_DATABASE_PATH: /app/data/servex.db
+    volumes:
+      - servex-data:/app/data
+    restart: unless-stopped
+volumes:
+  servex-data:

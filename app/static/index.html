@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1110"><meta name="description" content="ServeX — a smoother way to order at your table.">
+  <title>ServeX — Order at your table</title><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="customer-page">
+  <div class="topline"><span class="status-dot"></span> TABLE SERVICE, REIMAGINED <span class="topline-right">A SERVEX EXPERIENCE</span></div>
+  <header class="site-header wrap">
+    <a class="brand" href="/"><span class="brand-mark">S<span>×</span></span><span class="brand-name">Serve<span>X</span><small>SMART DINING</small></span></a>
+    <div class="header-venue"><span class="eyebrow">YOU'RE ORDERING FROM</span><strong id="venue-name">The Copper Table</strong></div>
+    <div class="table-pill"><span class="table-icon">▦</span><span>TABLE <b id="table-label">T01</b></span></div>
+  </header>
+
+  <main class="wrap customer-layout">
+    <section class="menu-area">
+      <section class="hero-panel">
+        <div class="hero-copy"><span class="eyebrow gold">GOOD FOOD. ZERO WAITING.</span><h1>Your table.<br><em>Your order.</em></h1><p>Explore the menu, add your favourites and send your order straight to the kitchen.</p><div class="hero-meta"><span><i>✦</i> Freshly prepared</span><span><i>◷</i> Made to order</span></div></div>
+        <div class="hero-art" aria-hidden="true"><div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div><div class="hero-plate"><span>✦</span><b>THE<br>GOOD<br>STUFF</b><small>MADE FRESH</small></div><div class="hero-spark spark-one">✳</div><div class="hero-spark spark-two">✦</div></div>
+        <div class="hero-index">01 <span>/</span> MENU</div>
+      </section>
+      <div class="section-heading"><div><span class="eyebrow">MADE FOR YOUR CRAVINGS</span><h2>Explore the menu<span class="gold-dot">.</span></h2></div><span class="menu-count" id="menu-count">35 ITEMS</span></div>
+      <div class="menu-tools"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search dishes, ingredients..." autocomplete="off"><kbd>/</kbd></label><div class="diet-filters"><button class="diet-chip active" data-diet="all">All</button><button class="diet-chip" data-diet="veg">🟢 Veg</button><button class="diet-chip" data-diet="nonveg">🔴 Non-veg</button></div></div>
+      <nav class="category-row" id="category-row" aria-label="Menu categories"><button class="category-chip active" data-category="All">Everything</button></nav>
+      <div id="menu-grid" class="menu-grid"><div class="loading-card">Preparing the menu<span class="loader"></span></div></div>
+      <div class="menu-footnote"><span>✦</span> All dishes are prepared fresh after your order is placed.</div>
+    </section>
+
+    <aside class="cart-panel" id="cart-panel">
+      <div class="cart-head"><div><span class="eyebrow">YOUR SELECTION</span><h2>Your order<span class="gold-dot">.</span></h2></div><span class="cart-count" id="cart-count">0</span></div>
+      <div class="cart-empty" id="cart-empty"><div class="empty-plate">✧</div><strong>Your plate is waiting.</strong><p>Add something delicious from the menu to get started.</p></div>
+      <div class="cart-lines" id="cart-lines"></div>
+      <div class="cart-bottom" id="cart-bottom" hidden>
+        <div class="bill-row"><span>Subtotal</span><b id="cart-subtotal">₹0</b></div><div class="bill-row muted"><span>Taxes</span><span id="cart-tax-note">As applicable at venue</span></div>
+        <div class="bill-total"><span>Estimated total</span><strong id="cart-total">₹0</strong></div>
+        <button class="checkout-button" id="checkout-open">Review & place order <span>↗</span></button>
+        <p class="pay-note">Payment is handled at the venue in this demo.</p>
+      </div>
+      <div class="cart-trust"><span>⌁</span> Your order goes directly to the kitchen.</div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="checkout-modal" hidden>
+    <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <button class="modal-close" data-close="checkout-modal" aria-label="Close">×</button><span class="eyebrow gold">ONE LAST THING</span><h2 id="checkout-title">Send it to the kitchen<span class="gold-dot">.</span></h2><p class="modal-intro">Add your name and table number. The restaurant team will take it from here.</p>
+      <form id="checkout-form"><label class="field-label">Your name<input id="customer-name" required minlength="2" maxlength="80" placeholder="e.g. Alex"></label><label class="field-label">Table number<input id="customer-table" required maxlength="16" placeholder="T01"></label><label class="field-label">Anything we should know? <span class="optional">OPTIONAL</span><textarea id="customer-notes" maxlength="300" rows="3" placeholder="Less spicy, no onion... (subject to availability)"></textarea></label><div class="modal-total"><span>Order total</span><strong id="modal-total">₹0</strong></div><button class="checkout-button" type="submit" id="place-order-button">Place order <span>↗</span></button><p class="pay-note">No online payment is taken in this showcase demo.</p></form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="tracking-modal" hidden><section class="tracking-modal" role="dialog" aria-modal="true" aria-labelledby="tracking-title"><button class="modal-close" data-close="tracking-modal" aria-label="Close">×</button><div class="success-mark">✓</div><span class="eyebrow gold">ORDER SENT</span><h2 id="tracking-title">You're all set<span class="gold-dot">.</span></h2><p class="modal-intro">Your order has reached the restaurant. Keep this order reference handy.</p><div class="order-reference"><span>ORDER REFERENCE</span><strong id="tracking-id">—</strong><button id="copy-order-id" type="button">Copy</button></div><div class="tracking-status"><span class="status-dot"></span><div><strong id="tracking-status-label">Order placed</strong><small id="tracking-status-copy">The restaurant will confirm your order shortly.</small></div></div><button class="secondary-button" data-close="tracking-modal">Back to menu</button></section></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer class="site-footer wrap"><span>© 2026 SERVEX</span><span>GOOD FOOD, BETTER FLOW.</span><a href="/api/docs">API DOCS ↗</a></footer>
+  <script src="/static/customer.js" defer></script>
+</body></html>
